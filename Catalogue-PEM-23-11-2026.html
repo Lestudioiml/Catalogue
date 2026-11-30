@@ -291,7 +291,7 @@ footer{padding:26px clamp(16px,2.4vw,44px);font-size:12px;color:var(--muted)}
 <div class="fc" id="fc"><span id="fcTxt"></span><button class="btn" onclick="document.getElementById('panier').scrollIntoView({behavior:'smooth'})">Voir mon panier</button></div>
 <div class="msbg" id="msbg"></div>
 <div class="ov" id="ov" onclick="if(event.target===this)closeM()"><div class="modal" id="modal"></div></div>
-<div class="ov2" id="ov2"><div class="choose">
+<div class="ov2 off" id="ov2"><div class="choose">
   <div class="k">Offre publique / Petit électroménager</div>
   <h2>Comment souhaitez-vous acheter ?</h2>
   <p>Les prix du catalogue s’afficheront selon votre choix. Vous pourrez le modifier à tout moment en haut de page.</p>
@@ -745,5 +745,7 @@ new IntersectionObserver(e=>{const v=e[0].isIntersecting; $("#fc").style.opacity
 })();
 </script>
 <!-- TUTO:END -->
+<script>setMode("FR");</script>
+<script src="relia-tracker.js?v=1"></script>
 </body>
 </html>
