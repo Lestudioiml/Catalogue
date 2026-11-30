@@ -89,7 +89,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .ph{flex:1 1 auto;min-height:0;background:var(--ph);border-radius:15px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:18px}
 .ph img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .35s}
 .card:hover .ph img{transform:scale(1.04)}
-.badges{position:absolute;top:9px;left:9px;right:9px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
+.badges{position:absolute;top:9px;left:9px;right:46px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
 .bdg{font-size:10.5px;font-weight:500;padding:4px 9px;border-radius:99px;line-height:1.2;background:#fff;color:#111}
 .b-new{background:var(--accent);color:#fff}.b-lic{background:#111;color:#fff}.b-ia{background:#6d28d9;color:#fff}.b-age{background:#fff;color:#111}.b-sf{background:#fff;color:#0f766e}.b-bt{background:#fff;color:#1d4ed8}.b-sol{background:#fff3d6;color:#8a5a00}
 .ci{padding:13px 6px 0;flex:none}
@@ -105,6 +105,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .card.sel .chk{background:var(--accent)}
 .card.sel .chk .pl{display:none}.card.sel .chk .ok{display:block}
 .card.sel{box-shadow:0 0 0 2px var(--accent)}
+.chk.box{position:absolute;top:9px;right:9px;margin:0;width:30px;height:30px;border-radius:8px;background:#fff;border:2px solid #cfceca;color:#fff;z-index:3;cursor:pointer}
+.chk.box:hover{border-color:var(--accent);transform:none}
+.chk.box .ok{display:block;width:18px;height:18px;opacity:0}
+.card.sel .chk.box{background:var(--accent);border-color:var(--accent)}
+.card.sel .chk.box .ok{opacity:1}
 /* encarts pub */
 .pub{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;aspect-ratio:600/1050}
 .pub.s2{grid-column:span 2;aspect-ratio:1244/1050}.pub.s3{grid-column:span 3;aspect-ratio:1890/1050}
@@ -424,7 +429,7 @@ function renderCart(){
   $("#fc").classList.toggle("on", n>0); $("#bagN").textContent=n;
   $("#fcTxt").textContent = `${n} produit${n>1?"s":""} sélectionné${n>1?"s":""}`;
   let h=`<h2>Mon panier</h2>`;
-  if(!n){ h+=`<p class="empty">Aucun produit sélectionné pour l’instant. Cliquez sur le bouton + d’un produit pour l’ajouter.</p>`; $("#panier").innerHTML=h; return; }
+  if(!n){ h+=`<p class="empty">Aucun produit sélectionné pour l’instant. Cochez la case en haut à droite d’une photo (ou cliquez sur +) pour ajouter un produit.</p>`; $("#panier").innerHTML=h; return; }
   const tot=L.reduce((s,l)=>s+l.tot,0);
   h+=`<p class="note" style="margin-top:6px">Mode d’achat : <b style="color:#111">${MODE==="FOB"?"FOB départ Chine – prix en dollars US ($)":"France – prix en euros HT (€)"}</b> – modifiable dans la barre du haut.</p>
    <table class="ct"><thead><tr><th></th><th>Produit</th><th>Réf. / EAN</th><th class="r">${PLBL()}</th><th class="r">PCB</th><th class="c">Cartons</th><th class="r">Pièces</th><th class="r">Total ${MODE==="FOB"?"FOB (USD)":"HT"}</th><th></th></tr></thead><tbody>`+
@@ -570,7 +575,7 @@ function renderBar(){
 function card(d){
   const desc=[d.brand,d.colorFr,d.pcb?`PCB ${d.pcb}`:null].filter(Boolean).join(", ");
   return `<div class="card ${cart.has(K(d))?"sel":""}" data-k="${K(d)}">
-   <div class="ph"><img loading="lazy" src="${d.thumb||d.img||""}" alt="">${badges(d,"badges")}</div>
+   <div class="ph"><img loading="lazy" src="${d.thumb||d.img||""}" alt="">${badges(d,"badges")}<div class="chk box" title="Sélectionner" role="checkbox" aria-label="Sélectionner">${OKI}</div></div>
    <div class="ci"><div class="name" title="${esc(d.name)}">${esc(d.name)}</div><div class="desc" title="${esc(desc)}">${esc(desc)}</div>
    <div class="prow"><b>${fmtP(price(d))}</b><small>${MODE==="FOB"?"FOB":"HT"}<br>PVC ${eur(d.pvc)}</small><button class="chk" title="Ajouter au panier" aria-label="Ajouter au panier">${PLUS}${OKI}</button></div></div></div>`;
 }
@@ -674,8 +679,8 @@ new IntersectionObserver(e=>{const v=e[0].isIntersecting; $("#fc").style.opacity
      h:()=>`<p><b>France</b> : prix tarif HT en euros, marchandise disponible en France.<br><b>FOB</b> : prix en dollars US, départ port Chine, transport à votre charge.</p><p style="margin-top:6px">Tous les prix, le panier et les exports suivent le mode choisi.</p>`},
     {el:()=>q("#cats .card"),go:()=>below(q("#cats .card")),k:"4 · Fiche produit",t:"Cliquez sur un produit",
      h:()=>`<p>La fiche détaillée s’ouvre avec :</p><ul><li>les <b>photos</b> (galerie) et leur téléchargement en HD</li><li>les <b>spécifications</b> complètes</li><li>la <b>logistique</b> : PCB, dimensions et poids des cartons, D3E, certifications</li></ul>`},
-    {el:()=>q("#cats .card .chk"),pad:10,go:()=>below(q("#cats .card")),k:"5 · Sélection",t:"Cliquez sur + pour ajouter au panier",
-     h:()=>`<p>Cliquez sur le bouton <b>+</b> en bas à droite d’une carte pour ajouter le produit à votre sélection (ou bouton <b>Ajouter au panier</b> dans la fiche).</p><p style="margin-top:6px">Les badges indiquent l’âge, les licences, les nouveautés et l’IA intégrée.</p>`},
+    {el:()=>q("#cats .card .chk"),pad:10,go:()=>below(q("#cats .card")),k:"5 · Sélection",t:"Cochez pour ajouter au panier",
+     h:()=>`<p>Cochez la case en haut à droite de la photo (ou cliquez sur <b>+</b>) pour ajouter le produit à votre sélection (ou bouton <b>Ajouter au panier</b> dans la fiche).</p><p style="margin-top:6px">Les badges indiquent l’âge, les licences, les nouveautés et l’IA intégrée.</p>`},
     {el:()=>q("#panier"),go:()=>below(q("#panier")),k:"6 · Panier",t:"Ajustez vos quantités",
      h:()=>`<ul><li>Quantités saisies en <b>cartons master</b> : les pièces sont calculées automatiquement (cartons × PCB)</li><li>Total de votre sélection mis à jour en direct</li>${fob()?"<li><b>Simulation conteneur</b> : volume en m³ et conteneur recommandé (20', 40', 40' HC)</li>":""}<li>Retirez un produit avec ✕</li></ul>`},
     {center:true,k:"7 · Commander",t:"Comment passer commande",
@@ -745,6 +750,5 @@ new IntersectionObserver(e=>{const v=e[0].isIntersecting; $("#fc").style.opacity
 })();
 </script>
 <!-- TUTO:END -->
-<script src="relia-tracker.js?v=1"></script>
 </body>
 </html>
