@@ -512,7 +512,7 @@ function toast(m){ const t=$("#toast"); t.textContent=m; t.style.display="block"
 const SELF = "Catalogue-PEM-23-11-2026.html";
 const NAV = [["Jouets","Catalogue-JOUETS-20-11-2026.html"],["Petit électroménager","Catalogue-PEM-23-11-2026.html"]];
 /* Bannière : image 1120 × 800 px (7:5) (PNG/WebP détouré, fond transparent). Laisser vide = composition automatique de produits. */
-const BANNER = "";
+const BANNER = "banners/banniere-PEM-1120x800.png";
 const XF = {groups:[{lbl:"Caractéristiques",type:"bool",opts:[["sf","Sans fil / rechargeable",d=>d.alim==="batterie"||d.alim==="mixte"],["bt","Bluetooth / Wi-Fi",d=>!!(d.bt||d.wifi)]]}],toggles:[["nouv","Nouveautés 2027",d=>d.nouveau]]};
 const PLUS = '<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const OKI = '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"/></svg>';
