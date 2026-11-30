@@ -33,15 +33,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bag{display:inline-flex;align-items:center;gap:12px;background:#fff;border:none;border-radius:99px;padding:5px 5px 5px 20px;font-size:14px}
 .bag b{min-width:36px;height:36px;border-radius:99px;background:#111;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:500;padding:0 8px}
 /* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:20px;align-items:end;margin:18px 0 26px;position:relative}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 560px 236px;gap:20px;align-items:end;margin:18px 0 26px;position:relative}
 .crumb{font-size:14px;color:#6f6f6a}
 .crumb a{color:inherit;text-decoration:none}
 .hero h1{font-size:clamp(52px,7.4vw,104px);line-height:.98;font-weight:500;letter-spacing:-.045em;margin:10px 0 18px}
 .hero p{color:#6f6f6a;font-size:15.5px;line-height:1.5;max-width:470px}
-.art{position:relative;height:300px}
-.art .ban{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.art{position:relative;height:400px;margin-top:-70px}.art img{pointer-events:auto}
+.art .ban{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .art .ph1{position:absolute;mix-blend-mode:multiply;object-fit:contain;transition:transform .3s}.art .ph1:hover{transform:translateY(-4px)}
-.feat{position:absolute;right:0;top:-2px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:20px;padding:8px 10px 8px 8px;width:232px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:3;text-align:left;border:none}
+.feat{position:relative;align-self:center;margin-top:40px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:20px;padding:8px 10px 8px 8px;width:232px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:3;text-align:left;border:none}
 .feat .fi{flex:none;width:58px;height:58px;border-radius:12px;background:var(--ph);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .feat .fi img{max-width:88%;max-height:88%;mix-blend-mode:multiply}
 .feat .ft{min-width:0;flex:1}
@@ -180,9 +180,9 @@ footer{max-width:1440px;margin:0 auto;padding:26px 28px;font-size:12px;color:var
 .opt b{display:block;font-size:21px;font-weight:500;margin-bottom:8px}
 .opt span{font-size:13px;color:#6f6f6a;line-height:1.5}
 /* ---------- responsive ---------- */
-@media(max-width:1280px){.hero{grid-template-columns:minmax(0,1fr) 500px}.art{height:260px}}
+@media(max-width:1280px){.hero{grid-template-columns:minmax(0,1fr) 440px 220px}.art{height:314px}.feat{width:220px}}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pub.s3{grid-column:span 3}.tright .mode button{padding:9px 11px}}
-@media(max-width:1020px){.hero{grid-template-columns:1fr}.art{height:240px;order:-1;display:none}.feat{position:static;margin-top:18px;width:auto;max-width:320px}.modal{grid-template-columns:1fr}.modal .mi{position:static}}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.art{display:none}.feat{position:static;margin-top:18px;width:auto;max-width:320px}.modal{grid-template-columns:1fr}.modal .mi{position:static}}
 @media(max-width:860px){
   .page{padding:14px 14px 0}
   .top{flex-wrap:wrap;row-gap:12px}
@@ -266,7 +266,7 @@ footer{max-width:1440px;margin:0 auto;padding:26px 28px;font-size:12px;color:var
 <section class="hero">
   <div>
     <div class="crumb"><a href="#">Offre publique</a> / Petit électroménager</div>
-    <h1>Petit électroménager</h1>
+    <h1><span style="font-size:.72em">Petit électroménager</span></h1>
     <p><span id="nb"></span> références · offre du 23/11/2026. Cuisine, beauté, entretien, climatisation et high-tech — filtrez par catégorie, caractéristiques, prix et marque.</p>
   </div>
   <div class="art" id="art"></div>
@@ -509,8 +509,8 @@ function xlsx(){
 function toast(m){ const t=$("#toast"); t.textContent=m; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",3200); }
 /* ===== RESKIN (design « boutique » : en-tête à pastilles, filtres latéraux, cartes arrondies) ===== */
 const SELF = "Catalogue-PEM-23-11-2026.html";
-const NAV = [["Jouets","Catalogue-JOUETS-20-11-2026.html"],["Petit électroménager","Catalogue-PEM-23-11-2026.html"],["Bagagerie","Catalogue-BAGAGERIE-24-11-2026.html"],["Maroquinerie","Catalogue-HANDBAGS-26-11-2026.html"],["Parfums","Catalogue-PARFUM-27-11-2026.html"]];
-/* Bannière : image 1240 × 600 px (PNG/WebP détouré, fond transparent). Laisser vide = composition automatique de produits. */
+const NAV = [["Jouets","Catalogue-JOUETS-20-11-2026.html"],["Petit électroménager","Catalogue-PEM-23-11-2026.html"]];
+/* Bannière : image 1120 × 800 px (PNG/WebP détouré, fond transparent). Laisser vide = composition automatique de produits. */
 const BANNER = "";
 const XF = {groups:[{lbl:"Caractéristiques",type:"bool",opts:[["sf","Sans fil / rechargeable",d=>d.alim==="batterie"||d.alim==="mixte"],["bt","Bluetooth / Wi-Fi",d=>!!(d.bt||d.wifi)]]}],toggles:[["nouv","Nouveautés 2027",d=>d.nouveau]]};
 const PLUS = '<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
@@ -600,7 +600,7 @@ function renderFeat(){
       for(const c of ORDER){ if(picks.length>=5) break;
         const cand=DATA.filter(d=>d.cat===c&&d.img&&d!==FEAT).sort((a,b)=>(b.tarif||0)-(a.tarif||0)).slice(0,8);
         for(const d of cand){ if(await clean(d)){ picks.push(d); break; } } }
-      const POS=[[-2,6,30,84],[22,26,32,76],[46,0,28,80],[64,34,22,66],[82,40,20,60]];
+      const POS=[[0,4,30,66],[24,34,34,62],[52,0,26,58],[70,40,30,56],[44,62,24,38]];
       art.innerHTML=picks.map((d,i)=>{ const [l,t,w,hh]=POS[i]; return `<img class="ph1" style="left:${l}%;top:${t}%;width:${w}%;height:${hh}%;z-index:${[2,3,1,4,2][i]}" src="${d.thumb||d.img}" alt="" data-k="${K(d)}">`; }).join("");
       art.querySelectorAll("img").forEach(im=>{ im.style.cursor="pointer"; im.onclick=()=>openM(im.dataset.k); });
     })();
