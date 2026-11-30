@@ -31,12 +31,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .col{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7vh;cursor:pointer;overflow:hidden;outline:none}
 .col+.col::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:linear-gradient(transparent,var(--line),transparent)}
 .col .glow{position:absolute;left:50%;bottom:24%;width:120%;aspect-ratio:2/1;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%);opacity:.35;transition:opacity .8s,transform .8s;filter:blur(10px)}
-.col .grp{position:relative;height:38vh;width:100%;display:flex;align-items:flex-end;justify-content:center;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.col .grp img{position:absolute;bottom:0;height:var(--h);left:50%;transform:translateX(calc(-50% + var(--x)));filter:brightness(var(--br,1));transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .8s}
-.col .grp img.rf{height:var(--h);bottom:auto;top:100%;transform:translateX(calc(-50% + var(--x))) scaleY(-1);opacity:.1;-webkit-mask-image:linear-gradient(to top,#000,transparent 35%);mask-image:linear-gradient(to top,#000,transparent 35%)}
+.col .grp{position:relative;flex:1 1 auto;min-height:0;height:auto;margin-top:3vh;container-type:size;width:100%;display:flex;align-items:flex-end;justify-content:center;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.col .grp img{position:absolute;bottom:0;height:min(calc(var(--k) * 100cqh),calc(var(--k) * 150cqw));left:50%;transform:translateX(calc(-50% + var(--x)));filter:brightness(var(--br,1));transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .8s}
+.col .grp img.rf{height:min(calc(var(--k) * 100cqh),calc(var(--k) * 150cqw));bottom:auto;top:100%;transform:translateX(calc(-50% + var(--x))) scaleY(-1);opacity:.1;-webkit-mask-image:linear-gradient(to top,#000,transparent 35%);mask-image:linear-gradient(to top,#000,transparent 35%)}
 .col .floor{position:absolute;left:0;right:0;bottom:7vh;height:calc(7vh + 120px);transform:translateY(100%)}
 .col .nm{position:relative;margin-top:calc(2vh + 60px);font-family:var(--serif);font-size:clamp(24px,2.45vw,44px);font-weight:300;letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;transition:letter-spacing .8s,color .6s}
-.col .sub{position:relative;margin-top:12px;min-height:5.7em;color:var(--mute);text-align:center;line-height:1.9}
+.col .sub{position:relative;margin-top:12px;min-height:7.6em;letter-spacing:.2em;color:var(--mute);text-align:center;line-height:1.9}
 .col .go{position:relative;margin-top:20px;opacity:0;transform:translateY(8px);transition:.6s;border-bottom:1px solid var(--gold);padding-bottom:5px;color:var(--gold)}
 .cols:hover .col{opacity:.45;transition:opacity .6s}
 .cols .col:hover,.cols .col:focus-visible{opacity:1}
@@ -194,8 +194,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   html,body{overflow:hidden}
   .cols{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;margin:8px 0 0}
   .col{padding-bottom:2vh}
-  .col .grp{height:17vh}
-  .col .grp img,.col .grp img.rf{height:calc(var(--h) * .5)}
   .h-top .t{font-size:9px;letter-spacing:.22em;text-align:center}
   .ttl .e{font-size:12px;letter-spacing:.2em}
   .ttl .k{font-size:8.5px;letter-spacing:.2em;white-space:nowrap}
@@ -308,8 +306,8 @@ $$("[data-mode] button").forEach(b=>b.onclick=()=>{setMode(b.dataset.m);toast(MO
 function renderHome(){
  $("#cols").innerHTML=COLLS.map(c=>{const L=DATA.filter(d=>d.coll===c.k), mn=Math.min(...L.map(price));
   const P=c.pick.map(p=>byRow[PICK[p]]);
-  const pos=[[-62,"23vh",.5],[62,"25vh",.55],[0,"31vh",1]];
-  const imgs=[0,1,2].map(i=>{const d=P[i===2?0:i+1],[x,h,br]=pos[i];return `<img class="${i<2?"s":""}" src="${d.img}" alt="" style="--x:${x}%;--h:${h};--br:${br}"><img class="rf" src="${d.img}" alt="" style="--x:${x}%;--h:${h}">`}).join("");
+  const pos=[[-62,.68,.5],[62,.74,.55],[0,.92,1]];
+  const imgs=[0,1,2].map(i=>{const d=P[i===2?0:i+1],[x,h,br]=pos[i];return `<img class="${i<2?"s":""}" src="${d.img}" alt="" style="--x:${x}%;--k:${h};--br:${br}"><img class="rf" src="${d.img}" alt="" style="--x:${x}%;--k:${h}">`}).join("");
   return `<div class="col" tabindex="0" data-k="${c.k}" style="--c:${c.c}"><div class="glow"></div><div class="grp">${imgs}</div><div class="nm">${c.n}</div>
    <div class="sub cap">${L.length} fragrances<br>${c.d}<br>dès ${pfmt(mn)} ${plab()}</div><div class="go cap">Entrer</div></div>`}).join("");
  $$(".col").forEach(el=>{el.onclick=()=>go(el.dataset.k);el.onkeydown=e=>{if(e.key==="Enter")go(el.dataset.k)};});
