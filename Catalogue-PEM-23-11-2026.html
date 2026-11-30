@@ -11,7 +11,7 @@
 html{scroll-behavior:smooth}
 body{font-family:"Inter Tight","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:90px;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}
-.page{max-width:1440px;margin:0 auto;padding:22px 28px 0}
+.page{padding:22px clamp(16px,2.4vw,44px) 0}
 /* ---------- en-tête ---------- */
 .top{display:flex;align-items:center;gap:10px;position:relative;z-index:5}
 .sbtn{flex:none;width:46px;height:46px;border-radius:50%;border:none;background:#111;color:#fff;display:inline-flex;align-items:center;justify-content:center}
@@ -19,8 +19,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .qwrap{width:0;overflow:hidden;transition:width .3s ease;flex:none}
 .qwrap.on{width:260px}
 .qwrap input{width:260px;height:44px;border:none;border-radius:99px;background:#fff;padding:0 18px;font:inherit;font-size:14px;outline:none;box-shadow:0 1px 0 rgba(0,0,0,.04)}
-.logo{font-size:27px;font-weight:600;letter-spacing:-.04em;margin:0 18px 0 6px;white-space:nowrap}
-.logo i{font-style:normal;color:var(--accent)}
+.logo{margin:0 22px 0 10px;color:#111;flex:none;line-height:0}.logo svg{height:40px;width:auto;display:block}
 .nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;text-decoration:none;color:#111;background:#fff;border-radius:99px;padding:12px 18px;font-size:14px;white-space:nowrap;transition:background .15s}
@@ -33,15 +32,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bag{display:inline-flex;align-items:center;gap:12px;background:#fff;border:none;border-radius:99px;padding:5px 5px 5px 20px;font-size:14px}
 .bag b{min-width:36px;height:36px;border-radius:99px;background:#111;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:500;padding:0 8px}
 /* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 560px 236px;gap:20px;align-items:end;margin:18px 0 26px;position:relative}
+.hero{--aw:clamp(420px,31vw,640px);display:grid;grid-template-columns:minmax(0,1fr) var(--aw) 250px;gap:24px;align-items:start;margin:14px 0 22px;position:relative}
 .crumb{font-size:14px;color:#6f6f6a}
 .crumb a{color:inherit;text-decoration:none}
-.hero h1{font-size:clamp(52px,7.4vw,104px);line-height:.98;font-weight:500;letter-spacing:-.045em;margin:10px 0 18px}
+.hero h1{font-size:clamp(52px,6.9vw,136px);line-height:.98;font-weight:500;letter-spacing:-.045em;margin:10px 0 18px}
 .hero p{color:#6f6f6a;font-size:15.5px;line-height:1.5;max-width:470px}
-.art{position:relative;height:400px;margin-top:-70px}.art img{pointer-events:auto}
+.art{position:relative;height:calc(var(--aw)*.714);margin-top:-70px;margin-bottom:-30px}.art img{pointer-events:auto}
 .art .ban{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .art .ph1{position:absolute;mix-blend-mode:multiply;object-fit:contain;transition:transform .3s}.art .ph1:hover{transform:translateY(-4px)}
-.feat{position:relative;align-self:center;margin-top:40px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:20px;padding:8px 10px 8px 8px;width:232px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:3;text-align:left;border:none}
+.feat{position:relative;align-self:center;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:20px;padding:8px 10px 8px 8px;width:250px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.06);z-index:3;text-align:left;border:none}
 .feat .fi{flex:none;width:58px;height:58px;border-radius:12px;background:var(--ph);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .feat .fi img{max-width:88%;max-height:88%;mix-blend-mode:multiply}
 .feat .ft{min-width:0;flex:1}
@@ -166,7 +165,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .cbt{height:8px;background:#e2e1dc;border-radius:99px;overflow:hidden}
 .cbt div{height:100%;background:var(--accent);border-radius:99px}.cbt div.over{background:#111}
 .cb small{font-size:11px;color:var(--muted)}
-footer{max-width:1440px;margin:0 auto;padding:26px 28px;font-size:12px;color:var(--muted)}
+footer{padding:26px clamp(16px,2.4vw,44px);font-size:12px;color:var(--muted)}
 /* ---------- choix France / FOB ---------- */
 .ov2{position:fixed;inset:0;background:rgba(20,20,18,.55);backdrop-filter:blur(6px);z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
 .ov2.off{display:none}
@@ -180,13 +179,15 @@ footer{max-width:1440px;margin:0 auto;padding:26px 28px;font-size:12px;color:var
 .opt b{display:block;font-size:21px;font-weight:500;margin-bottom:8px}
 .opt span{font-size:13px;color:#6f6f6a;line-height:1.5}
 /* ---------- responsive ---------- */
-@media(max-width:1280px){.hero{grid-template-columns:minmax(0,1fr) 440px 220px}.art{height:314px}.feat{width:220px}}
+@media(max-width:1280px){.hero{grid-template-columns:minmax(0,1fr) var(--aw) 220px}.feat{width:220px}}
+@media(min-width:1640px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:2200px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pub.s3{grid-column:span 3}.tright .mode button{padding:9px 11px}}
-@media(max-width:1020px){.hero{grid-template-columns:1fr}.art{display:none}.feat{position:static;margin-top:18px;width:auto;max-width:320px}.modal{grid-template-columns:1fr}.modal .mi{position:static}}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.art{width:100%;max-width:480px;height:auto;aspect-ratio:7/5;margin:4px auto 0}.feat{position:static;margin-top:8px;width:auto;max-width:320px}.modal{grid-template-columns:1fr}.modal .mi{position:static}}
 @media(max-width:860px){
   .page{padding:14px 14px 0}
   .top{flex-wrap:wrap;row-gap:12px}
-  .logo{font-size:23px;margin:0 auto 0 4px}
+  .logo{margin:0 auto 0 6px}.logo svg{height:34px}
   .nav{order:5;width:100%;margin:0 -14px;padding:0 14px}
   .tright{margin-left:0}
   .bag{padding-left:14px}
@@ -256,7 +257,7 @@ footer{max-width:1440px;margin:0 auto;padding:26px 28px;font-size:12px;color:var
 <header class="top">
   <button class="sbtn" id="sBtn" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
   <div class="qwrap" id="qWrap"><input id="q" placeholder="Nom, référence, EAN, caractéristique…" autocomplete="off"></div>
-  <div class="logo">IML<i>.</i></div>
+  <div class="logo" aria-label="IML Group"><svg xmlns="http://www.w3.org/2000/svg" viewBox="162.6 -460.5 518.3 327.8" fill="currentColor"><path fill-rule="nonzero" d="M234.32 -428.27 C234.30 -427.52 234.27 -426.77 234.27 -426.02 C234.26 -360.26 234.26 -294.50 234.26 -228.74 L234.26 -226.43 L228.15 -226.43 C227.75 -227.86 227.55 -454.45 227.95 -460.38 L253.43 -460.38 C290.44 -394.80 327.50 -329.15 364.71 -263.23 C395.33 -329.17 425.80 -394.77 456.28 -460.41 C456.61 -460.44 456.89 -460.49 457.16 -460.49 C467.42 -460.50 477.68 -460.50 487.94 -460.49 C488.23 -460.49 488.51 -460.44 488.80 -460.42 C488.90 -460.31 489.00 -460.20 489.10 -460.09 C489.13 -459.46 489.17 -458.83 489.17 -458.19 C489.17 -381.65 489.17 -305.11 489.17 -228.57 C489.17 -227.89 489.17 -227.21 489.17 -226.43 L457.51 -226.43 C457.46 -226.77 457.38 -227.15 457.36 -227.53 C457.33 -228.05 457.35 -228.57 457.35 -229.08 C457.35 -300.38 457.35 -371.68 457.35 -442.98 C457.35 -443.73 457.31 -444.47 457.29 -445.22 C457.31 -445.70 457.33 -446.18 457.35 -446.66 L457.09 -446.72 C456.93 -446.34 456.78 -445.95 456.62 -445.57 C454.78 -441.67 452.91 -437.78 451.10 -433.87 C419.44 -365.70 387.79 -297.52 356.14 -229.35 C355.90 -228.83 355.64 -228.32 355.37 -227.77 L348.31 -227.77 C348.07 -228.17 347.76 -228.64 347.48 -229.13 C325.77 -267.65 304.06 -306.17 282.35 -344.69 C266.85 -372.17 251.36 -399.66 235.87 -427.15 C235.56 -427.70 235.22 -428.23 234.89 -428.78 C234.74 -429.02 234.59 -429.26 234.44 -429.50 C234.38 -429.47 234.31 -429.44 234.25 -429.41 C234.27 -429.03 234.30 -428.65 234.32 -428.27"/><path fill-rule="nonzero" d="M522.66 -226.45 L522.66 -460.37 L554.38 -460.37 L554.38 -232.80 L676.70 -232.80 L676.70 -226.45 Z"/><path fill-rule="nonzero" d="M163.02 -460.42 C163.42 -460.44 163.82 -460.49 164.23 -460.49 C173.79 -460.50 183.36 -460.50 192.93 -460.49 C193.38 -460.49 193.83 -460.45 194.37 -460.43 L194.37 -226.43 L162.79 -226.43 C162.75 -226.79 162.67 -227.16 162.65 -227.54 C162.63 -228.00 162.65 -228.46 162.65 -228.93 C162.65 -305.23 162.65 -381.54 162.65 -457.85 C162.65 -458.60 162.69 -459.34 162.72 -460.09 C162.82 -460.20 162.92 -460.31 163.02 -460.42"/><path fill-rule="nonzero" d="M291.72 -162.71 C292.21 -162.71 292.49 -162.71 292.78 -162.71 C299.81 -162.71 306.84 -162.69 313.87 -162.72 C315.08 -162.73 316.29 -162.85 317.48 -163.06 C322.71 -163.98 326.50 -166.70 328.19 -171.90 C328.52 -172.94 328.75 -174.02 328.87 -175.10 C329.47 -180.13 328.31 -184.62 324.58 -188.21 C321.78 -190.91 318.31 -192.04 314.50 -192.07 C307.18 -192.12 299.86 -192.09 292.54 -192.09 C292.27 -192.09 292.00 -192.02 291.72 -191.97 Z M314.35 -158.42 C321.64 -150.50 328.68 -142.86 335.72 -135.21 C335.67 -135.10 335.63 -134.98 335.58 -134.86 C333.72 -134.86 331.85 -134.79 330.00 -134.91 C329.54 -134.93 329.09 -135.54 328.71 -135.96 C322.37 -142.89 316.01 -149.80 309.73 -156.78 C308.79 -157.83 307.87 -158.24 306.48 -158.21 C302.16 -158.12 297.83 -158.18 293.51 -158.18 L291.68 -158.18 L291.68 -135.00 C290.04 -134.72 288.52 -134.82 286.92 -134.92 L286.92 -196.41 C287.30 -196.45 287.68 -196.53 288.07 -196.54 C297.00 -196.54 305.93 -196.59 314.86 -196.53 C324.20 -196.46 331.55 -190.74 333.69 -181.95 C334.60 -178.23 334.51 -174.50 333.31 -170.86 C331.06 -164.02 326.13 -160.27 319.22 -158.88 C318.48 -158.74 317.74 -158.64 317.00 -158.56 C316.26 -158.49 315.52 -158.48 314.35 -158.42"/><path fill-rule="nonzero" d="M398.58 -165.97 C398.79 -163.03 399.15 -160.18 399.95 -157.40 C402.41 -148.92 407.42 -142.69 415.95 -139.72 C420.88 -138.00 425.96 -137.77 431.07 -138.80 C439.95 -140.59 446.10 -145.77 449.47 -154.12 C452.60 -161.89 452.55 -169.76 449.43 -177.52 C446.30 -185.33 440.56 -190.26 432.37 -192.26 C427.77 -193.38 423.12 -193.38 418.50 -192.38 C408.94 -190.29 402.99 -184.18 400.03 -175.13 C399.08 -172.23 399.04 -169.03 398.58 -165.97 M425.21 -133.66 C420.77 -133.77 416.47 -134.45 412.38 -136.15 C405.34 -139.07 400.25 -144.07 397.22 -151.01 C392.89 -160.92 392.86 -170.96 397.31 -180.82 C401.37 -189.80 408.56 -195.04 418.20 -196.89 C423.58 -197.92 428.98 -197.83 434.29 -196.44 C443.75 -193.96 450.43 -188.16 453.87 -179.02 C457.96 -168.18 457.30 -157.51 451.32 -147.47 C446.92 -140.07 440.16 -135.85 431.73 -134.35 C429.58 -133.97 427.38 -133.88 425.21 -133.66"/><path fill-rule="nonzero" d="M221.17 -188.02 C220.35 -187.13 219.51 -186.20 218.58 -185.18 C218.20 -185.49 217.86 -185.75 217.53 -186.03 C211.07 -191.50 203.62 -193.71 195.23 -192.87 C188.94 -192.24 183.42 -189.94 178.96 -185.36 C175.62 -181.94 173.58 -177.81 172.36 -173.21 C171.42 -169.66 171.38 -166.07 171.67 -162.47 C172.14 -156.64 174.20 -151.43 178.07 -147.00 C180.94 -143.72 184.50 -141.40 188.67 -140.14 C198.57 -137.14 207.83 -138.26 216.22 -144.66 C217.06 -145.31 217.46 -145.99 217.45 -147.11 C217.38 -151.90 217.42 -156.68 217.41 -161.46 C217.41 -161.91 217.35 -162.36 217.31 -162.96 L195.98 -162.96 L195.98 -166.88 C197.16 -167.21 219.19 -167.33 221.91 -167.00 C221.94 -166.52 221.99 -166.01 221.99 -165.51 C222.00 -158.82 221.97 -152.14 222.02 -145.45 C222.03 -144.36 221.67 -143.64 220.88 -142.92 C213.56 -136.17 204.97 -133.30 195.04 -134.19 C190.64 -134.59 186.46 -135.65 182.56 -137.68 C174.71 -141.76 170.06 -148.34 167.88 -156.80 C166.76 -161.19 166.65 -165.63 167.12 -170.12 C167.85 -177.08 170.43 -183.23 175.31 -188.31 C179.68 -192.86 185.09 -195.56 191.25 -196.71 C201.87 -198.70 211.50 -196.61 219.84 -189.50 C220.24 -189.16 220.61 -188.80 220.98 -188.44 C221.05 -188.36 221.07 -188.23 221.17 -188.02"/><path fill-rule="nonzero" d="M638.26 -160.95 C638.35 -160.84 638.45 -160.73 638.54 -160.62 C640.44 -160.60 642.34 -160.55 644.24 -160.55 C650.00 -160.55 655.76 -160.41 661.51 -160.61 C667.82 -160.84 672.26 -164.04 674.61 -169.92 C676.41 -174.40 676.29 -178.94 674.35 -183.36 C672.52 -187.56 669.37 -190.37 664.89 -191.50 C663.36 -191.89 661.73 -192.06 660.15 -192.07 C653.29 -192.13 646.44 -192.10 639.59 -192.09 C639.15 -192.09 638.71 -192.01 638.20 -191.97 C638.20 -191.22 638.20 -190.60 638.20 -189.97 C638.20 -182.25 638.19 -174.54 638.20 -166.82 C638.20 -164.86 638.24 -162.90 638.26 -160.95 M638.17 -156.13 L638.17 -134.93 L633.50 -134.93 L633.50 -196.54 L635.23 -196.54 C643.70 -196.54 652.17 -196.57 660.64 -196.53 C674.01 -196.48 680.92 -186.29 680.54 -175.52 C680.36 -170.46 678.73 -165.92 675.26 -162.16 C671.34 -157.92 666.32 -156.20 660.68 -156.15 C653.88 -156.08 647.08 -156.13 640.28 -156.13 C639.66 -156.13 639.03 -156.13 638.17 -156.13"/><path fill-rule="nonzero" d="M520.37 -196.48 L525.11 -196.48 L525.11 -194.60 C525.11 -182.50 525.11 -170.39 525.11 -158.29 C525.11 -155.20 525.56 -152.19 526.83 -149.36 C529.78 -142.77 535.01 -139.29 542.08 -138.49 C545.45 -138.11 548.76 -138.59 551.87 -140.00 C558.58 -143.05 562.00 -148.43 562.79 -155.62 C562.91 -156.64 562.90 -157.69 562.90 -158.72 C562.91 -170.66 562.90 -182.59 562.90 -194.52 L562.90 -196.46 L567.51 -196.46 C567.55 -196.07 567.64 -195.63 567.64 -195.20 C567.65 -182.58 567.77 -169.95 567.61 -157.33 C567.50 -148.76 564.14 -141.68 556.49 -137.32 C548.56 -132.78 540.29 -132.69 532.21 -136.92 C525.19 -140.59 521.58 -146.74 520.63 -154.50 C520.41 -156.26 520.38 -158.06 520.38 -159.84 C520.36 -171.37 520.37 -182.90 520.37 -194.43 Z"/><path fill-rule="nonzero" d="M163.02 -460.42 C162.92 -460.31 162.82 -460.20 162.72 -460.09 C162.82 -460.20 162.92 -460.31 163.02 -460.42"/><path fill-rule="nonzero" d="M489.10 -460.09 C489.00 -460.20 488.90 -460.31 488.80 -460.42 C488.90 -460.31 489.00 -460.20 489.10 -460.09"/></svg></div>
   <nav class="nav" id="nav"></nav>
   <div class="tright">
     <div class="mode" id="mode"><button data-m="FR">France €</button><button data-m="FOB">FOB $</button></div>
@@ -510,7 +511,7 @@ function toast(m){ const t=$("#toast"); t.textContent=m; t.style.display="block"
 /* ===== RESKIN (design « boutique » : en-tête à pastilles, filtres latéraux, cartes arrondies) ===== */
 const SELF = "Catalogue-PEM-23-11-2026.html";
 const NAV = [["Jouets","Catalogue-JOUETS-20-11-2026.html"],["Petit électroménager","Catalogue-PEM-23-11-2026.html"]];
-/* Bannière : image 1120 × 800 px (PNG/WebP détouré, fond transparent). Laisser vide = composition automatique de produits. */
+/* Bannière : image 1120 × 800 px (7:5) (PNG/WebP détouré, fond transparent). Laisser vide = composition automatique de produits. */
 const BANNER = "";
 const XF = {groups:[{lbl:"Caractéristiques",type:"bool",opts:[["sf","Sans fil / rechargeable",d=>d.alim==="batterie"||d.alim==="mixte"],["bt","Bluetooth / Wi-Fi",d=>!!(d.bt||d.wifi)]]}],toggles:[["nouv","Nouveautés 2027",d=>d.nouveau]]};
 const PLUS = '<svg class="pl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
