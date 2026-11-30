@@ -340,20 +340,25 @@ function off(i){const n=items.length;let k=((i-IDX)%n+n)%n; if(k>n/2)k-=n; retur
 /* Plans de profondeur, comme la vidéo : 1er plan (avant, très grand, flou, sombre),
    2e plan (composition active, nette), 3e plan et au-delà (petits, au fond sur l'horizon).
    [x vw, y vh, échelle, flou px, luminosité, opacité, z] */
-const PLANES_D={"-2":[-78,42,2.7,12,.25,0,95],"-1":[-40,30,1.9,7,1,.5,90],"0":[0,0,1,0,1,1,50],
- "1":[24,-3,.5,.8,1,.8,40],"2":[-15,-5.4,.34,1.6,1,.55,30],"3":[35,-6.6,.28,2.2,1,.4,20],"4":[-34,-7.4,.22,2.6,1,.25,10]};
-const PLANES_M={"-2":[-110,30,2.4,10,.25,0,95],"-1":[-52,17,1.7,7,1,.45,90],"0":[0,0,1,0,1,1,50],
- "1":[40,-3,.45,.8,1,.8,40],"2":[-36,-4.5,.33,1.6,1,.5,30],"3":[55,-5.5,.26,2,.32,.6,20],"4":[-58,-6,.2,2.4,.3,.3,10]};
+const PLANES_D={"-2":[-80,42,2.7,12,1,0,95],"-1":[-40,30,1.9,7,1,.5,90],"0":[0,0,1,0,1,1,50],
+ "1":[25,-3,.5,.8,1,.85,40],"2":[37,-5.2,.36,1.4,1,.6,30],"3":[46,-6.6,.27,2,1,.4,20],"4":[53,-7.4,.21,2.6,1,.22,10]};
+const PLANES_M={"-2":[-110,30,2.4,10,1,0,95],"-1":[-52,17,1.7,7,1,.45,90],"0":[0,0,1,0,1,1,50],
+ "1":[40,-3,.45,.8,1,.8,40],"2":[58,-4.5,.32,1.6,1,.5,30],"3":[72,-5.5,.24,2,1,.3,20]};
+/* hors champ : au-delà de la file à droite (arrivée) ou sorti à gauche (départ) — jamais de traversée en cercle */
+const OFF_R=[62,-8,.16,3,1,0,5], OFF_L=[-110,45,2.8,12,1,0,96];
 function layout(){
  const mob=innerWidth<900, bh=Math.min(innerHeight*(mob?.36:.53), innerWidth*(mob?.82:.44)), P=mob?PLANES_M:PLANES_D;
  $$(".bt").forEach(el=>{const k=off(+el.dataset.i);
-  const [x,y,s,b,br,o,z]=P[k]||[0,-8,.15,3,.3,0,1];
+  const pk=el.dataset.k===undefined?k:+el.dataset.k; el.dataset.k=k;
+  const jump=Math.abs(k-pk)>1; if(jump) el.style.transition="none";
+  const [x,y,s,b,br,o,z]=P[k]||(k<0?OFF_L:OFF_R);
   el.style.setProperty("--bh",(el.classList.contains("cp")?Math.min(bh*1.18,innerHeight*.69-(mob?150:100)):bh*.84)+"px");
   el.style.transform=`translate3d(${x*innerWidth/100+PX*s}px,${y*innerHeight/100}px,0) scale(${s})`;
   el.style.zIndex=z; el.style.opacity=o;
   el.style.filter=k?`brightness(${br}) blur(${b}px)`:"none";
   el.classList.toggle("fg",k<0);
-  el.style.pointerEvents=o&&k>=0?"":"none";});
+  el.style.pointerEvents=o&&k>=0?"":"none";
+  if(jump){void el.offsetWidth; el.style.transition="";}});
  $$("#dots i").forEach((d,i)=>d.classList.toggle("on",i===IDX));
 }
 let PX=0;
