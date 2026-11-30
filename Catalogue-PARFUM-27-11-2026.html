@@ -350,7 +350,7 @@ function layout(){
  const mob=innerWidth<900, bh=Math.min(innerHeight*(mob?.36:.53), innerWidth*(mob?.82:.44)), P=mob?PLANES_M:PLANES_D;
  $$(".bt").forEach(el=>{const k=off(+el.dataset.i);
   const [x,y,s,b,br,o,z]=P[k]||[0,-8,.15,3,.3,0,1];
-  el.style.setProperty("--bh",(el.classList.contains("cp")?bh*1.18:bh*.84)+"px");
+  el.style.setProperty("--bh",(el.classList.contains("cp")?Math.min(bh*1.18,innerHeight*.69-(mob?150:100)):bh*.84)+"px");
   el.style.transform=`translate3d(${x*innerWidth/100+PX*s}px,${y*innerHeight/100}px,0) scale(${s})`;
   el.style.zIndex=z; el.style.opacity=o;
   el.style.filter=k?`brightness(${br}) blur(${b}px)`:"none";
